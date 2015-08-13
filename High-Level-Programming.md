@@ -8,7 +8,7 @@ We want to code a formula like the following
 
 ![forward explicit Euler](./images/Euler.png)
 
-it being the forward explicit Euler integration scheme. This is probably the simplest ODE solver scheme you can devise, however the translation into an actual Fortran code can be very unclear if you use cumbersome old-style functional programming, see for example the time-derivative function of the state vector *u*... On the contrary it would be very nice to translate our formula directly in Fortran with something like:
+it being the forward explicit Euler integration scheme. This is probably the simplest ODE solver scheme you can devise, however the translation into an actual Fortran code can be very unclear if you use cumbersome old-style functional programming, think for example to the time-derivative function of the state vector *u*... On the contrary it would be very nice to translate our formula directly in Fortran with something like:
 
 ```fortran
 u = u + dt * u%t()
@@ -24,10 +24,10 @@ Adopt the *Abstract Calculus Pattern* (ACP)!
 
 ##### Abstract Calculus Pattern
 
-ACP is based on concept of Abstract Data Type (ADT, obvious!). FOODiE is based just on this concept. Essentially, all the library schemes for solving ODE systems are expressed in very high-level language for an abstract type (the *type_integrand*). This ensures that:
+ACP is based on the concept of Abstract Data Type (ADT, obvious!). FOODiE is based just on this concept. Essentially, all the library's schemes for solving ODE systems are expressed in very high-level language for an abstract type (the *type_integrand*). This ensures that:
 
 + for ODE schemes developers:
-    + work with only one, standard, derived type without the necessity to care about what the type is actually modelling (it could be the velocity field of a turbulence flow, the magnetic field of a circuit, etc...);
+    + work with only one, standard, derived type without the necessity to care about what the type is actually modelling (it could be the velocity field of a turbulent flow, the magnetic field of a circuit, etc...);
     + express the ODE solver formula with very high-level language; this ensures:
         + clearness!
         + fast-developing!
@@ -40,7 +40,7 @@ ACP is based on concept of Abstract Data Type (ADT, obvious!). FOODiE is based j
 
 The definition of the FOODiE abstract integrand type is:
 
-```fotran
+```fortran
  type, abstract :: integrand
   !< Abstract type for building FOODiE ODE integrators.
   contains
