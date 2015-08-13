@@ -29,7 +29,7 @@ Modern Fortran standards (2003+) have introduced support for Object Oriented Pro
 |--------------------------|--------------------------------|
 | Background & Motivations | [[Background-and-Motivations]] |
 | High Level Programming   | [[High-Level-Programming]]     |
-| Schemes provided         |                                |
+| Solvers provided         |                                |
 |                          | [[Explicit-Euler-Scheme]]      |
 |                          | [[TVD-Runge-Kutta-Schemes]]    |
 | Examples                 |                                |

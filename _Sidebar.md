@@ -15,7 +15,7 @@
 
 **[[Usage]]**
 
-* [[FOODiE-Schemes]]
+* [[FOODiE-Solvers]]
   + [[Explicit-Euler-Scheme]]
   + [[TVD-Runge-Kutta-Schemes]]
 * [[Examples]]
