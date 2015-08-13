@@ -16,7 +16,7 @@
 **[[Usage]]**
 
 * [[FOODiE-Schemes]]
-  + [[CExplicit-Euler-Scheme]]
+  + [[Explicit-Euler-Scheme]]
   + [[TVD-Runge-Kutta-Schemes]]
 * [[Examples]]
   + [[Lorenz-equations]]
