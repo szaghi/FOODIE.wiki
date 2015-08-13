@@ -1,5 +1,30 @@
 The tree structure of the FOODiE project is the following:
 ```bash
+.
+├── CONTRIBUTING.md
+├── doc
+├── external
+│   ├── IR_Precision
+│   └── pyplot-fortran
+├── fobos
+├── LICENSE.bsd-2.md
+├── LICENSE.bsd-3.md
+├── LICENSE.gpl3.md
+├── LICENSE.mit.md
+├── makedoc.sh
+├── README.md
+├── src
+│   ├── lib
+│   │   ├── foodie.f90
+│   │   ├── foodie_integrator_euler_explicit.f90
+│   │   ├── foodie_integrator_tvd_runge_kutta.f90
+│   │   ├── IR_Precision.f90 -> ../../external/IR_Precision/src/IR_Precision.f90
+│   │   └── type_integrand.f90
+│   ├── share
+│   └── tests
+│       ├── burgers
+│       ├── lorenz
+│       └── pyplot_module.f90 -> ../../external/pyplot-fortran/src/pyplot_module.f90
 ```
 
 A minimal manual installation requires the sources placed inside `src/lib` that can be manually downloaded from the GitHub repository.
