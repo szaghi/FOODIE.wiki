@@ -1,6 +1,6 @@
 ### Formula Translator
 
-As scientist we want to translate our mathematical/numerical formula as easier as possible: Fortran is our best friend! However, until Fortran 2003/2008 standard, functional programming was the only reliable approach for Fortraners. Functional programming is not the evil, however it does not fit well if you want to have your source code to be as close as possible to your formal high-level maths language. To this purpose, Object Oriented Programming can help you to perform a quantum leap in the future!
+As scientist we want to translate our mathematical/numerical formula as easier as possible: Fortran is our best friend! However, until Fortran 2003/2008 standard, procedural or functional programming was the only reliable approach for Fortraners. Procedural and functional programming are not the evil, however they do not fit well if you want to have your source code to be as close as possible to your formal high-level maths language. To this purpose, Object Oriented Programming can help you to perform a quantum leap in the future!
 
 #### The problem
 
