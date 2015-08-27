@@ -1,4 +1,4 @@
-FOODiE has 2 main purposes, one for the programers that want to develop new ODE solvers at the best and one for the developers that want to solve ODEs:
+FOODiE has 2 main purposes, one for the programers that want to develop new ODE solvers at the best and one for the developers that want to solve ODEs without too much effort:
 
 + make the development of new ODEs solver schemes fast/clean/robust/efficient:
     + provide an extremely high-level framework for the implementation of new ODE solvers by means of a curated abstract calculus pattern;
