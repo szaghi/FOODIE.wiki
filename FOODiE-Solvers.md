@@ -10,5 +10,5 @@ FOODiE has 2 main purposes, one for the programers that want to develop new ODE 
     + provide a comphrensive documentations with examples of solutions of a wide range of ODEs systems, from simple pure ODE to a more complex discretized PDEs.
 
 On this basis, FOODiE currently provides the following solvers:
-+ [[Forward Explicit Euler scheme|Explicit-Euler-Scheme]]
++ [[Forward Explicit Euler scheme|Explicit-Euler-Scheme|TVD-Runge-Kutta-Schemes]]
 + [[Explicit TVD/SSP Runge-Kutta class of schrmes|]]
