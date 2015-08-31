@@ -18,6 +18,7 @@
 * [[FOODiE-Solvers]]
   + [[Explicit-Euler-Scheme]]
   + [[TVD-Runge-Kutta-Schemes]]
+  + [[Adams-Bashforth-Schemes]]
 * [[Examples]]
   + [[Lorenz-equations]]
   + [[Burgers-equation]]
