@@ -1,4 +1,4 @@
-FOODiE is shipped with the following practical/real-world examples:
+FOODiE is shipped with the following practical/real-world examples (and tests):
 
 | pure ODEs integration                  | PDEs integration                            |
 |----------------------------------------|---------------------------------------------|
