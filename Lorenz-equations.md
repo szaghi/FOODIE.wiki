@@ -20,7 +20,7 @@ These values are chaos-inducing thus they magnify the eventual numerical inaccur
 
 + [FOODiE-compatible Lorenz' system definition](#foodie-compatible-lorenz'-system-definition)
   + [The Lorenz' state vector](#the-lorenz'-state-vector)
-  + [The Lorenz' time derivative: the residuals function](#the-lorenz'-time-derivative:-the-residuals-function)
+  + [The Lorenz' time derivative](#the-lorenz'-time-derivative)
   + [The Lorenz' previous-time-steps update](#the-lorenz'-previous-time-steps-update)
   + [The Lorenz' operators overloading](#the-lorenz'-operators-overloading)
 + [FOODiE-based Lorenz' system integration](#foodie-based-lorenz'-system-integration)
@@ -73,8 +73,8 @@ We chose to define the Lorenz' state vector as a *rank 2* array. In the first su
 
 It is worth to note that this definition allow us also to use a solver that involves only 1 time step, e.g. Runke-Kutta methods. In this case, the *state* array is allocated with only 1 time element that automatically corresponds to the upper bound of the second subscript. This is automatically accomplished by the `init` method.
 
-##### The Lorenz' time derivative: the residuals function
-The time derivative method `lorenz%t => dLorenz_dt` depends only on the state vector at time step considered, thus it is very simple to implement:
+##### The Lorenz' time derivative
+The time derivative method `lorenz%t => dLorenz_dt`, namely the residuals function, depends only on the state vector at time step considered, thus it is very simple to implement:
 
 ![Lorenz residuals](./images/Lorenz-residuals.png)
 
