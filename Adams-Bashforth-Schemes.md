@@ -8,7 +8,7 @@ where *Ut = dU/dt*, *U* is the vector of *state* variables being a function of t
 
 where *s* is the number of time steps (levels) used for the ODEs integration. The class of schemes provided is explicit, and it is ready to be used when the number of time steps is selected.
 
-### Adams-Bashforth schemes available
+### Available Adams-Bashforth schemes
 
 The current implementation is based on the [wikipedia reference](https://en.wikipedia.org/wiki/Linear_multistep_method).
 #### 1 step
@@ -56,9 +56,13 @@ call integrator%init(steps=3)
 ...
 do while(.not.finished)
   ...
-  call integrator%integrate(field=field, steps=3, dt=0.01)
+  call integrator%integrate(field=field, dt=0.01)
   ...
 enddo
 ```
 
-For a more detailed example see the [tests suite](https://github.com/Fortran-FOSS-Programmers/FOODiE/tree/master/src/tests) sources.
+In the above pseudo code example each time the `call integrator%integrate(field=field...)` statement is executed the `field` is integrated one time step over (of value `dt=0.01`) using the previous 3 time steps that must be stored (and handled) by the `my_field` type.
+
+As for all FOODiE solvers, the key-point is the *concrete extension* of the abstract type `type_integrand`: once the user have properly defined his/her own extension the Adams-Bashforth class of solvers is ready to be used as above. For detailed examples of `type_integrand` concrete extensions see the [[wiki examples|Examples]]
+
+For practical usage examples see the [tests suite](https://github.com/Fortran-FOSS-Programmers/FOODiE/tree/master/src/tests) sources.

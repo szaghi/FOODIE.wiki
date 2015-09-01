@@ -21,6 +21,7 @@
   + [[Adams-Bashforth-Schemes]]
 * [[Examples]]
   + [[Lorenz-equations]]
+  + [[Oscillation-equations]]
   + [[Burgers-equation]]
   + [[1D-Euler-equations]]
 * [API documentations](http://fortran-foss-programmers.github.io/FOODiE/index.html)
