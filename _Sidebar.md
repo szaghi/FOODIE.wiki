@@ -20,10 +20,12 @@
   + [[TVD-Runge-Kutta-Schemes]]
   + [[Adams-Bashforth-Schemes]]
 * [[Examples]]
-  + [[Lorenz-equations]]
-  + [[Oscillation-equations]]
-  + [[Burgers-equation]]
-  + [[1D-Euler-equations]]
+  + pure ODEs:
+    + [[Lorenz-equations]]
+    + [[Oscillation-equations]]
+  + PDEs:
+    + [[Burgers-equation]]
+    + [[1D-Euler-equations]]
 * [API documentations](http://fortran-foss-programmers.github.io/FOODiE/index.html)
 
 * [[Coverage-Analysis]]
