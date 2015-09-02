@@ -19,7 +19,7 @@
   + [[Explicit-Euler-Scheme]]
   + [[TVD-Runge-Kutta-Schemes]]
   + [[Adams-Bashforth-Schemes]]
-* [[Examples]]
+* [[Examples & Tests|Examples]]
   + pure ODEs:
     + [[Lorenz-equations]]
     + [[Oscillation-equations]]
