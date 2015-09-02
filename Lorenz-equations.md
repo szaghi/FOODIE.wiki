@@ -12,6 +12,8 @@ The parameters set is constant and it is here selected as:
 
 These values are chaos-inducing thus they magnify the eventual numerical inaccuracies of FOODiE solvers, see [2].
 
+#### Bibliography
+
 [1] *Deterministic Nonperiodic Flow*, Lorenz E.N., Journal of the Atmospheric Sciences, 1963, vol. 20, pp. 130--141, doi: http://dx.doi.org/10.1175/1520-0469(1963)020<0130:DNF>2.0.CO;2
 
 [2] *Scientific software design: the object-oriented way*, Rouson, Damian, Jim Xia, and Xiaofeng Xu, Cambridge University Press, 2011
@@ -39,6 +41,8 @@ type, extends(integrand) :: lorenz
   !<
   !< It is a FOODiE integrand class.
   private
+  integer(I_P)                           :: dims=0       !< Space dimensions.
+  integer(I_P)                           :: steps=0      !< Number of time steps stored.
   real(R_P), dimension(:,:), allocatable :: state        !< Solution vector, [1:state_dims,1:time_steps_stored].
   real(R_P)                              :: sigma=0._R_P !< Lorenz \(\sigma\).
   real(R_P)                              :: rho=0._R_P   !< Lorenz \(\rho\).
@@ -60,7 +64,7 @@ endtype lorenz
 ```
 This Lorenz type embeds:
 
-+ the 3 parameters values;
++ the 5 parameters values;
 + the Lorenz' *state* variable vector;
 + 2 auxiliary (helper) methods, not detailed here they being of minor interest;
 + all the `type_integrand` deferred methods that are necessary for the definition of a valid concrete extension of `type_integrand`.
@@ -95,22 +99,23 @@ Using the above `lorenz` type definition it simply corresponds to:
   !---------------------------------------------------------------------------------------------------------------------------------
   ! preparing temporary delta
   allocate(delta)
-  allocate(delta%state(1:size(self%state, dim=1), 1:size(self%state, dim=2)))
+  delta%dims = self%dims
+  delta%steps = self%steps
+  allocate(delta%state(1:self%dims, 1:self%steps))
+  delta%sigma = self%sigma
+  delta%rho = self%rho
+  delta%beta = self%beta
   ! Lorenz equations
-  dn = size(self%state, dim=2) ; if (present(n)) dn = n
+  dn = self%steps ; if (present(n)) dn = n
   delta%state(1, dn) = self%sigma * (self%state(2, dn) - self%state(1, dn))
   delta%state(2, dn) = self%state(1, dn) * (self%rho - self%state(3, dn)) - self%state(2, dn)
   delta%state(3, dn) = self%state(1, dn) * self%state(2, dn) - self%beta * self%state(3, dn)
-  ! hold Lorenz parameters constant over time
-  delta%sigma = 0.
-  delta%rho = 0.
-  delta%beta = 0.
-  call move_alloc (delta, dState_dt)
+  call move_alloc(delta, dState_dt)
   return
   !---------------------------------------------------------------------------------------------------------------------------------
   endfunction dLorenz_dt
 ```
-Here `delta` is our residuals values that is finally copied into the `class(integrand) :: dState_dt` returning variable. As you can see, the residuals implementation has a very-high level syntax that is easy understand and maintain. It is worth to note that the Lorenz' parameters of the residuals function are set to zero: this avoids that the parameters change over time, because the residuals function *could* be summed to the field function by the ODE solver.
+Here `delta` is our residuals values that is finally copied into the `class(integrand) :: dState_dt` returning variable. As you can see, the residuals implementation has a very-high level syntax that is easy understand and maintain.
 
 ##### The Lorenz previous-time-steps update
 For multi-step (level) time solver (like the [[Adams-Bashforth|Adams-Bashforth-Schemes]] class) it is important to provide a method for update the previous time steps solution each time the current solution is integrated over one time step.
@@ -127,7 +132,7 @@ Using the above `lorenz` type definition it simply corresponds to:
   !---------------------------------------------------------------------------------------------------------------------------------
 
   !---------------------------------------------------------------------------------------------------------------------------------
-  do s=1, ubound(self%state, dim=2) - 1
+  do s=1, self%steps - 1
     self%state(:, s) = self%state(:, s + 1)
   enddo
   return
@@ -166,7 +171,7 @@ real(R_P), parameter :: beta=8._R_P/3._R_P              !< Lorenz' \(\beta\).
 real(R_P), parameter :: initial_state(1:3)=[1., 1., 1.] !< Initial state.
 type(lorenz)         :: attractor                       !< Lorenz field.
 ...
-all attractor%init(initial_state=initial_state, sigma=sigma, rho=rho, beta=beta, steps=3)
+call attractor%init(initial_state=initial_state, sigma=sigma, rho=rho, beta=beta, steps=3)
 ```
 
 ##### Initialize the selected FOODiE solver (if necessary)
@@ -175,7 +180,7 @@ The Adams-Bashforth solvers class must be initialized selecting the time steps u
 ...
 type(adams_bashforth_integrator) :: ab_integrator !< Adams-Bashforth integrator.
 ...
-call ab_integrator%init(steps=s)
+call ab_integrator%init(steps=3)
 ```
 
 ##### Integrate the Lorenz field over time
@@ -188,4 +193,3 @@ enddo
 ```
 
 For a complete example see the [Lorenz' test](https://github.com/Fortran-FOSS-Programmers/FOODiE/tree/master/src/tests/lorenz).
-
