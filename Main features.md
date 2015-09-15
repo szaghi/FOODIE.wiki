@@ -18,15 +18,16 @@ FOODiE has many features, here the main ones are listed.
     + [ ] Leapfrog, 2nd order accurate:
         + [ ] Robert-Asselin filter, for stability and leapfrog, 1st order accurate;
         + [ ] Robert-Asselin-Williams filter, for stability and leapfrog, 3rd order accurate;
-    + [ ] Adams-Bashforth variants of 2nd and 3rd order accurate;
+    + [x] Adams-Bashforth variants of 2nd and 3rd order accurate;
 + [ ] efficient:
     + [ ] high scalability on parallel architectures:
         + [ ] support for shared memory multi/many cores architecture;
         + [ ] support for distributed memory cluster;
         + [ ] support for GPGPU/accelerators device;
-+ [ ] well documented:
-    + [ ] clear documentation of schemes implementations;
++ [x] Tests-Driven Developed (TDD):
++ [x] well documented:
+    + [x] clear documentation of schemes implementations;
     + [x] complete API reference;
-    + [ ] comprehensive wiki:
+    + [x] comprehensive wiki:
 + [x] collaborative developed;
 + [x] FOSS licensed;

@@ -20,10 +20,10 @@
   + [[TVD-Runge-Kutta-Schemes]]
   + [[Adams-Bashforth-Schemes]]
 * [[Examples & Tests|Examples]]
-  + pure ODEs:
+  + [[pure ODEs|Pure-ODEs-examples]]:
     + [[Lorenz-equations]]
     + [[Oscillation-equations]]
-  + PDEs:
+  + [[PDEs|PDEs-examples]]:
     + [[Burgers-equation]]
     + [[1D-Euler-equations]]
 * [API documentations](http://fortran-foss-programmers.github.io/FOODiE/index.html)

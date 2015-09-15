@@ -37,7 +37,8 @@ type, extends(integrand) :: oscillation
   private
   integer(I_P)                           :: dims=0     !< Space dimensions.
   integer(I_P)                           :: steps=0    !< Number of time steps stored.
-  real(R_P), dimension(:,:), allocatable :: state      !< Solution vector, [1:dims,1:steps].
+  real(R_P), dimension(:),   allocatable :: state      !< Solution vector, [1:dims].
+  real(R_P), dimension(:,:), allocatable :: previous   !< Previous steps solution vector, [1:dims,1:steps].
   real(R_P)                              :: f = 0._R_P !< Oscillation frequency (Hz).
   contains
     ! auxiliary methods
@@ -62,12 +63,10 @@ This Oscillation type embeds:
 + all the `type_integrand` deferred methods that are necessary for the definition of a valid concrete extension of `type_integrand`.
 
 ##### The Oscillation state vector
-We chose to define the Oscillation' state vector as a *rank 2* array. In the first subscript there is the *state space dimension*, namely it has dimension equals to 2 containing the dependent state variables *v1, v2*. In the second subscript are stored the current and the (eventually) previous time steps solution. The current time step solution is always the upper bound element of the second subscript. For example, let us consider to use a 2 time steps solver, the Oscillation' state vector has the following meaning:
+We chose to define the Oscillation' state vector as a *rank 1* array containing the state variables values of the current time step. The eventually allocated *previous* array is a *rank 2* array: in the first subscript there is the *state space dimension*, namely it has dimension equals to 2 containing the dependent state variables *v1, v2*; in the second subscript are stored the current and the (eventually) previous time steps solution. The current time step solution is always the upper bound element of the second subscript. For example, let us consider to use a 2 time steps solver, the Oscillation' state vector has the following meaning:
 
-+ `oscillation%state(:, 1)` => solution at time `n-1`
-+ `oscillation%state(:, 2)` => solution at time `n`
-
-It is worth to note that this definition allow us also to use a solver that involves only 1 time step, e.g. Runke-Kutta methods. In this case, the *state* array is allocated with only 1 time element that automatically corresponds to the upper bound of the second subscript. This is automatically accomplished by the `init` method.
++ `oscillation%previous(:, 1)` => solution at time `n-1`
++ `oscillation%previous(:, 2)` => solution at time `n` => oscillation%state
 
 ##### The Oscillation time derivative
 The time derivative method `oscillation%t => dOscillation_dt`, namely the residuals function, depends only on the state vector at time step considered, thus it is very simple to implement:
@@ -90,14 +89,20 @@ Using the above `oscillation` type definition it simply corresponds to:
 
   !---------------------------------------------------------------------------------------------------------------------------------
   ! preparing temporary delta
-  allocate(delta)
   delta%dims = self%dims
   delta%steps = self%steps
-  allocate(delta%state(1:self%dims, 1:self%steps))
+  delta%state = self%state
+  if (allocated(self%previous)) delta%previous = self%previous
+  delta%f = self%f
   ! Oscillation equations
-  dn = self%steps ; if (present(n)) dn = n
-  delta%state(1, dn) = -self%f * self%state(2, dn)
-  delta%state(2, dn) =  self%f * self%state(1, dn)
+  if (self%steps>=2) then ! self%previous should be used
+    dn = self%steps ; if (present(n)) dn = n
+    delta%state(1) = -self%f * self%previous(2, dn)
+    delta%state(2) =  self%f * self%previous(1, dn)
+  else ! self%previous should not be used, use directly self%state
+    delta%state(1) = -self%f * self%state(2)
+    delta%state(2) =  self%f * self%state(1)
+  endif
   call move_alloc(delta, dState_dt)
   return
   !---------------------------------------------------------------------------------------------------------------------------------
@@ -120,9 +125,12 @@ Using the above `oscillation` type definition it simply corresponds to:
   !---------------------------------------------------------------------------------------------------------------------------------
 
   !---------------------------------------------------------------------------------------------------------------------------------
-  do s=1, self%steps - 1
-    self%state(:, s) = self%state(:, s + 1)
-  enddo
+  if (self%steps>0) then
+    do s=1, self%steps - 1
+      self%previous(:, s) = self%previous(:, s + 1)
+    enddo
+    self%previous(:, self%steps) = self%state
+  endif
   return
   !---------------------------------------------------------------------------------------------------------------------------------
   endsubroutine update_previous_steps
