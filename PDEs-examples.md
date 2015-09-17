@@ -9,7 +9,7 @@ where:
 + *R* is the (vectorial) residual function;
 + *F* is the (vectorial) initial conditions function.
 
-In the PDEs category the time derivative residual function *R* is, in general, a function of *U(t,x)*, *x* being the independent space vector field. In general, a PDEs system is re-conducted to an algebraic system of ODE by firstly approximate the *space operator* of the residual function.
+In the PDEs category the time derivative residual function *R* is, in general, a function of *U(t,x)*, *x* being the independent space vector field. In general, a PDEs system is re-conducted to an algebraic system of ODE by  the application of the *method of lines*: the *space operator* if firstly discretized obtaining a semi-discrete form where the residual function is a system of algebraic equations.
 
 The provided examples of PDEs integration are:
 

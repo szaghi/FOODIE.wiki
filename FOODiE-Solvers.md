@@ -9,6 +9,11 @@ FOODiE has 2 main purposes, one for the programers that want to develop new ODE 
     + provide a user-friendly stable API;
     + provide a comphrensive documentations with examples of solutions of a wide range of ODEs systems, from simple pure ODE to a more complex discretized PDEs.
 
-On this basis, FOODiE currently provides the following solvers:
-+ [[Forward Explicit Euler scheme|Explicit-Euler-Scheme]]
-+ [[Explicit TVD/SSP Runge-Kutta class of schemes|TVD-Runge-Kutta-Schemes]]
+FOODiE currently provides the following solvers out-of-the-box:
++ explicit:
+    + [[Adams-Bashforth schemes|Adams-Bashforth-Schemes]]
+    + [[Forward Euler scheme|Explicit-Euler-Scheme]]
+    + [[Leapfrog schemes|Leapfrog-Schemes]]
+    + Runge-Kutta:
+        + [[Low-Storage class schemes|Low-Storage-Runge-Kutta-Schemes]]
+        + [[TVD/SSP class schemes|TVD-Runge-Kutta-Schemes]]

@@ -16,9 +16,13 @@
 **[[Usage]]**
 
 * [[FOODiE-Solvers]]
-  + [[Explicit-Euler-Scheme]]
-  + [[TVD-Runge-Kutta-Schemes]]
-  + [[Adams-Bashforth-Schemes]]
+  + explicit:
+      + [[Adams-Bashforth-Schemes]]
+      + [[Explicit-Euler-Scheme]]
+      + [[Leapfrog-Schemes]]
+      + Runge-Kutta:
+          + [[Low-Storage-Runge-Kutta-Schemes]]
+          + [[TVD-Runge-Kutta-Schemes]]
 * [[Examples & Tests|Examples]]
   + [[pure ODEs|Pure-ODEs-examples]]:
     + [[Lorenz-equations]]
