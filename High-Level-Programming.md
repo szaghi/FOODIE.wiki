@@ -41,19 +41,24 @@ ACP is based on the concept of Abstract Data Type (ADT, obvious!). FOODiE is bas
 The definition of the FOODiE abstract integrand type is:
 
 ```fortran
- type, abstract :: integrand
+type, abstract :: integrand
   !< Abstract type for building FOODiE ODE integrators.
   contains
-    ! public deferred procedures that concrete interpolators must implement
-    procedure(time_derivative),      pass(self), deferred, public :: t                            !< Time derivative, residuals.
+    ! public deferred procedures that concrete integrand-field must implement
+    procedure(time_derivative),       pass(self), deferred, public :: t                     !< Time derivative, residuals.
+    procedure(update_previous_steps), pass(self), deferred, public :: update_previous_steps !< Update the previous time steps.
+    procedure(previous_step),         pass(self), deferred, public :: previous_step         !< Get a previous time step.
+    ! operators
     procedure(symmetric_operator),   pass(lhs),  deferred, public :: integrand_multiply_integrand !< Integrand * integrand operator.
     procedure(integrand_op_real),    pass(lhs),  deferred, public :: integrand_multiply_real      !< Integrand * real operator.
     procedure(real_op_integrand),    pass(rhs),  deferred, public :: real_multiply_integrand      !< Real * integrand operator.
     procedure(symmetric_operator),   pass(lhs),  deferred, public :: add                          !< Integrand + integrand oprator.
+    procedure(symmetric_operator),   pass(lhs),  deferred, public :: sub                          !< Integrand - integrand oprator.
     procedure(assignment_integrand), pass(lhs),  deferred, public :: assign_integrand             !< Integrand = integrand.
     procedure(assignment_real),      pass(lhs),  deferred, public :: assign_real                  !< Integrand = real.
     ! operators overloading
     generic, public :: operator(+) => add                              !< Overloading + operator.
+    generic, public :: operator(-) => sub                              !< Overloading - operator.
     generic, public :: operator(*) => integrand_multiply_integrand, &
                                       real_multiply_integrand, &
                                       integrand_multiply_real          !< Overloading * operator.
@@ -69,4 +74,4 @@ It does not implement any actual *integrand field*, it being and abstract type. 
     + define your concrete integrand field as an extension of this abstract *type_integrand*, thus you must implement all the deferred type bound procedures;
     + be completely agnostic on the actual implementation of the ODE solver you are using!
 
-For both ODE solvers developers and FOODiE clients see the [[Lorenz-equations]] and [[Burgers-equation]] examples.
+For both ODE solvers developers and FOODiE clients see the [[Examples & Tests|Examples]].
