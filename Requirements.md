@@ -1,12 +1,12 @@
-### Requirements for compiling FOODiE
-FOODiE is written in pure Fortran (standard 2008+). It relies on many modules and some testing programs that are shipped within FOODiE project, see [[Download]] page.
+### Requirements for compiling FOODIE
+FOODIE is written in pure Fortran (standard 2008+). It relies on many modules and some testing programs that are shipped within FOODIE project, see [[Download]] page.
 
 You need:
 
 + A modern Fortran Compiler (standard 2008+);
 + a lot of patience with the authors.
 
-FOODiE is developed on a GNU/Linux architecture. For Windows architecture there is no support, however it should be work out-of-the-box.
+FOODIE is developed on a GNU/Linux architecture. For Windows architecture there is no support, however it should be work out-of-the-box.
 
 #### Compiler Support
 [![Compiler](https://img.shields.io/badge/GNU%20Gfortran%20Compiler-build%20pass%20with%20v4.9.2+-brightgreen.svg)]()

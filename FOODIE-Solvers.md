@@ -1,4 +1,4 @@
-FOODiE has 2 main purposes, one for the programers that want to develop new ODE solvers at the best and one for the developers that want to solve ODEs without too much effort:
+FOODIE has 2 main purposes, one for the programers that want to develop new ODE solvers at the best and one for the developers that want to solve ODEs without too much effort:
 
 + make the development of new ODEs solver schemes fast/clean/robust/efficient:
     + provide an extremely high-level framework for the implementation of new ODE solvers by means of a curated abstract calculus pattern;
@@ -9,7 +9,7 @@ FOODiE has 2 main purposes, one for the programers that want to develop new ODE 
     + provide a user-friendly stable API;
     + provide a comphrensive documentations with examples of solutions of a wide range of ODEs systems, from simple pure ODE to a more complex discretized PDEs.
 
-FOODiE currently provides the following solvers out-of-the-box:
+FOODIE currently provides the following solvers out-of-the-box:
 + explicit:
     + [[Adams-Bashforth schemes|Adams-Bashforth-Schemes]]
     + [[Forward Euler scheme|Explicit-Euler-Scheme]]

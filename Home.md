@@ -1,6 +1,6 @@
-### Latest release [![GitHub tag](https://img.shields.io/github/tag/Fortran-FOSS-Programmers/FOODiE.svg)]()
+### Latest release [![GitHub tag](https://img.shields.io/github/tag/Fortran-FOSS-Programmers/FOODIE.svg)]()
 
-[![Join the chat at https://gitter.im/Fortran-FOSS-Programmers/FOODiE](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/Fortran-FOSS-Programmers/FOODiE?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
+[![Join the chat at https://gitter.im/Fortran-FOSS-Programmers/FOODIE](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/Fortran-FOSS-Programmers/FOODIE?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 
 [![License](https://img.shields.io/badge/license-GNU%20GeneraL%20Public%20License%20v3,%20GPLv3-blue.svg)]()
 [![License](https://img.shields.io/badge/license-BSD2-red.svg)]()
@@ -8,18 +8,18 @@
 [![License](https://img.shields.io/badge/license-MIT-red.svg)]()
 
 [![Status](https://img.shields.io/badge/status-alpha-orange.svg)]()
-[![Build Status](https://travis-ci.org/Fortran-FOSS-Programmers/FOODiE.svg?branch=master)](https://travis-ci.org/Fortran-FOSS-Programmers/FOODiE)
-[![Coverage Status](https://img.shields.io/codecov/c/github/Fortran-FOSS-Programmers/FOODiE.svg)](http://codecov.io/github/Fortran-FOSS-Programmers/FOODiE?branch=master)
-[![GitHub issues](https://img.shields.io/github/issues/Fortran-FOSS-Programmers/FOODiE.svg)]()
+[![Build Status](https://travis-ci.org/Fortran-FOSS-Programmers/FOODIE.svg?branch=master)](https://travis-ci.org/Fortran-FOSS-Programmers/FOODIE)
+[![Coverage Status](https://img.shields.io/codecov/c/github/Fortran-FOSS-Programmers/FOODIE.svg)](http://codecov.io/github/Fortran-FOSS-Programmers/FOODIE?branch=master)
+[![GitHub issues](https://img.shields.io/github/issues/Fortran-FOSS-Programmers/FOODIE.svg)]()
 
-### FOODiE, Fortran Object oriented Ordinary Differential Equations integration library
+### FOODIE, Fortran Object oriented Ordinary Differential Equations integration library
 
-- FOODiE is a pure Fortran (KISS) library for integrating Ordinary Differential Equations (ODE);
-- FOODiE is Fortran 2003+ standard compliant;
-- FOODiE is OOP designed;
-- FOODiE is a Free, Open Source Project.
+- FOODIE is a pure Fortran (KISS) library for integrating Ordinary Differential Equations (ODE);
+- FOODIE is Fortran 2003+ standard compliant;
+- FOODIE is OOP designed;
+- FOODIE is a Free, Open Source Project.
 
-## What is FOODiE?
+## What is FOODIE?
 
 Modern Fortran standards (2003+) have introduced support for Object Oriented Programming. Exploiting new features like Abstract Data Type (ADT) is now possible to develop a KISS library for integrating Ordinary Differential Equations on ADT making the development of new numerical schemes faster, easier and clearer.
 

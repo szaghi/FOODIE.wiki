@@ -26,7 +26,7 @@ The Euler's conservation laws are non linear, unsteady, hyperbolic PDEs system t
 
 Here we are focused on the time integration aspect, thus the discretization of the space operator (that eventually lead to the algebraic ODEs sytem) is only breafly described.
 
-For the above reasons, the 1D Euler system constitutes a valuable benchmark for FOODiE library retaining many complex aspects while it being yet simple enough to be accurately controlled.
+For the above reasons, the 1D Euler system constitutes a valuable benchmark for FOODIE library retaining many complex aspects while it being yet simple enough to be accurately controlled.
 
 ##### Space operator
 It has been chosen to adopt a finite volume, fully conservative, Godunov-like numerical scheme. Here the residual function of the 1D Euler system involves the computations (at each time step) of the cell-interfaces fluxes. The computation of the inter-cell fluxes is essentially the resolution of a Riemann Problem. The Local-Lax-Friedrichs (or Rusanov) scheme is here employed, see []. For the coupling with high order time integration schemes, a WENO upwind-biased scheme is also employed, see []. The boundary conditions imposition is based on the ghost-cell approach where the actual space-domain is enlarged by a frame of cells (the ghost ones) the flow-field values of which are imposed (at each time step) in order to obtain the correct interface fluxes at the domain boundaries.
@@ -37,28 +37,28 @@ It is worth to note that due to the unsteady non-linear character and discontinu
 
 [1] *Numerical Methods for Fluid Dynamics With Applications to Geophysics*, Dale R. Durran, Springer, 2010.
 
-### FOODiE-aware solution
+### FOODIE-aware solution
 
-+ [FOODiE-compatible 1D Euler system definition](#foodie-compatible-1d-euler-system-definition)
++ [FOODIE-compatible 1D Euler system definition](#foodie-compatible-1d-euler-system-definition)
   + [The Euler state vector](#the-euler-state-vector)
   + [The Euler time derivative](#the-euler-time-derivative)
   + [The Euler previous-time-steps update](#the-euler-previous-time-steps-update)
   + [The Euler operators overloading](#the-euler-operators-overloading)
-+ [FOODiE-based Euler system integration](#foodie-based-euler-system-integration)
++ [FOODIE-based Euler system integration](#foodie-based-euler-system-integration)
 	+ [Initialize the Euler system with a proper initial condition](#initialize-the-euler-system-with-a-proper-initial-condition)
-	+ [Initialize the selected FOODiE solver (if necessary)](#initialize-the-selected-foodie-solver-(if-necessary))
+	+ [Initialize the selected FOODIE solver (if necessary)](#initialize-the-selected-foodie-solver-(if-necessary))
 	+ [Integrate the Euler field over time](#integrate-the-euler-field-over-time)
 
-#### FOODiE-compatible 1D Euler system definition
-Before apply a FOODiE solver for solving the above system the system itself must be defined accordingly to FOODiE's `type_integrand` abstract type (upon which each FOODiE's solver is based).
+#### FOODIE-compatible 1D Euler system definition
+Before apply a FOODIE solver for solving the above system the system itself must be defined accordingly to FOODIE's `type_integrand` abstract type (upon which each FOODIE's solver is based).
 
-The proposed FOODiE-compatible 1D Euler's system definition is:
+The proposed FOODIE-compatible 1D Euler's system definition is:
 
 ```fortran
 type, extends(integrand) :: euler_1D
   !< Euler 1D PDEs system field.
   !<
-  !< It is a FOODiE integrand class.
+  !< It is a FOODIE integrand class.
   private
   integer(I_P)              :: steps=0         !< Number of time steps stored.
   integer(I_P)              :: ord=0           !< Space accuracy formal order.
@@ -169,7 +169,7 @@ Using the above `euler_1D` type definition it simply corresponds to:
   !---------------------------------------------------------------------------------------------------------------------------------
   endfunction dEuler_dt
 ```
-Here, the `class(integrand) :: dState_dt` is our residuals values that leads to an algebraic system of ODEs that can be integrated by means of FOODiE. As you can see, the residuals implementation has a very-high level syntax that is easy understand and maintain.
+Here, the `class(integrand) :: dState_dt` is our residuals values that leads to an algebraic system of ODEs that can be integrated by means of FOODIE. As you can see, the residuals implementation has a very-high level syntax that is easy understand and maintain.
 
 ##### The Euler previous-time-steps update
 For multi-step (level) time solver (like the [[Adams-Bashforth|Adams-Bashforth-Schemes]] class) it is important to provide a method for update the previous time steps solution each time the current solution is integrated over one time step.
@@ -214,9 +214,9 @@ In the case you plan to not used multi-step solvers this method is not used, nev
 ```
 
 ##### The Euler operators overloading
-ODE solvers typically involve operation between your integrand field (the Euler's system here) and numbers (in general reals) and other integrand field instances. This means that you must implement an almost complete set of operators methods for performing summation, multiplication, division, etc... Here we not provide more details on these methods, the interested readers can see the [tests suite](https://github.com/Fortran-FOSS-Programmers/FOODiE/tree/master/src/tests) sources.
+ODE solvers typically involve operation between your integrand field (the Euler's system here) and numbers (in general reals) and other integrand field instances. This means that you must implement an almost complete set of operators methods for performing summation, multiplication, division, etc... Here we not provide more details on these methods, the interested readers can see the [tests suite](https://github.com/Fortran-FOSS-Programmers/FOODIE/tree/master/src/tests) sources.
 
-#### FOODiE-based Euler system integration
+#### FOODIE-based Euler system integration
 Let us now assume to integrate the above Euler's system by means of the [[Adams-Bashforth-Schemes]] class of solvers. The steps to this aim are very few:
 
 ##### Initialize the Euler system with a proper initial condition;
@@ -230,7 +230,7 @@ type(euler_1D)          :: flow                     !< Oscillation field.
 call flow%init(Ni=Ni, Ns=1, Dx=Dx, BC_L=BC_L, BC_R=BC_R, initial_state=initial_state, cp0=cp0, cv0=cv0, ord=7)
 ```
 
-##### Initialize the selected FOODiE solver (if necessary)
+##### Initialize the selected FOODIE solver (if necessary)
 The Adams-Bashforth solvers class must be initialized selecting the time steps used:
 ```fortran
 ...
@@ -248,4 +248,4 @@ do while(.not.finished)
 enddo
 ```
 
-For a complete example see the [Euler's test](https://github.com/Fortran-FOSS-Programmers/FOODiE/tree/master/src/tests/euler-1D).
+For a complete example see the [Euler's test](https://github.com/Fortran-FOSS-Programmers/FOODIE/tree/master/src/tests/euler-1D).

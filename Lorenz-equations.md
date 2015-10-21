@@ -1,6 +1,6 @@
 ### Mathematical model
 
-The Lorenz' equations system [1] is a non linear system of pure ODEs that retains a reasonable-complex behaviour: such a system, for a certain parameters-region exhibits a chaotic dynamics useful for testing FOODiE solvers.
+The Lorenz' equations system [1] is a non linear system of pure ODEs that retains a reasonable-complex behaviour: such a system, for a certain parameters-region exhibits a chaotic dynamics useful for testing FOODIE solvers.
 
 The Lorenz' ODEs system can be written as:
 
@@ -10,7 +10,7 @@ The parameters set is constant and it is here selected as:
 
 ![Lorenz parameters](./images/Lorenz-parameters.png)
 
-These values are chaos-inducing thus they magnify the eventual numerical inaccuracies of FOODiE solvers, see [2].
+These values are chaos-inducing thus they magnify the eventual numerical inaccuracies of FOODIE solvers, see [2].
 
 #### Bibliography
 
@@ -18,28 +18,28 @@ These values are chaos-inducing thus they magnify the eventual numerical inaccur
 
 [2] *Scientific software design: the object-oriented way*, Rouson, Damian, Jim Xia, and Xiaofeng Xu, Cambridge University Press, 2011
 
-### FOODiE-aware solution
+### FOODIE-aware solution
 
-+ [FOODiE-compatible Lorenz system definition](#foodie-compatible-lorenz-system-definition)
++ [FOODIE-compatible Lorenz system definition](#foodie-compatible-lorenz-system-definition)
   + [The Lorenz state vector](#the-lorenz-state-vector)
   + [The Lorenz time derivative](#the-lorenz-time-derivative)
   + [The Lorenz previous-time-steps update](#the-lorenz-previous-time-steps-update)
   + [The Lorenz operators overloading](#the-lorenz-operators-overloading)
-+ [FOODiE-based Lorenz system integration](#foodie-based-lorenz-system-integration)
++ [FOODIE-based Lorenz system integration](#foodie-based-lorenz-system-integration)
 	+ [Initialize the Lorenz system with a proper initial condition](#initialize-the-lorenz-system-with-a-proper-initial-condition)
-	+ [Initialize the selected FOODiE solver (if necessary)](#initialize-the-selected-foodie-solver-(if-necessary))
+	+ [Initialize the selected FOODIE solver (if necessary)](#initialize-the-selected-foodie-solver-(if-necessary))
 	+ [Integrate the Lorenz field over time](#integrate-the-lorenz-field-over-time)
 
-#### FOODiE-compatible Lorenz system definition
-Before apply a FOODiE solver for solving the above system the system itself must be defined accordingly to FOODiE's `type_integrand` abstract type (upon which each FOODiE's solver is based).
+#### FOODIE-compatible Lorenz system definition
+Before apply a FOODIE solver for solving the above system the system itself must be defined accordingly to FOODIE's `type_integrand` abstract type (upon which each FOODIE's solver is based).
 
-The proposed FOODiE-compatible Lorenz' system definition is:
+The proposed FOODIE-compatible Lorenz' system definition is:
 
 ```fortran
 type, extends(integrand) :: lorenz
   !< Lorenz equations field.
   !<
-  !< It is a FOODiE integrand class.
+  !< It is a FOODIE integrand class.
   private
   integer(I_P)                           :: dims=0       !< Space dimensions.
   integer(I_P)                           :: steps=0      !< Number of time steps stored.
@@ -157,9 +157,9 @@ In the case you plan to not used multi-step solvers this method is not used, nev
 ```
 
 ##### The Lorenz operators overloading
-ODE solvers typically involve operation between your integrand field (the Lorenz' system here) and numbers (in general reals) and other integrand field instances. This means that you must implement an almost complete set of operators methods for performing summation, multiplication, division, etc... Here we not provide more details on these methods, the interested readers can see the [tests suite](https://github.com/Fortran-FOSS-Programmers/FOODiE/tree/master/src/tests) sources.
+ODE solvers typically involve operation between your integrand field (the Lorenz' system here) and numbers (in general reals) and other integrand field instances. This means that you must implement an almost complete set of operators methods for performing summation, multiplication, division, etc... Here we not provide more details on these methods, the interested readers can see the [tests suite](https://github.com/Fortran-FOSS-Programmers/FOODIE/tree/master/src/tests) sources.
 
-#### FOODiE-based Lorenz system integration
+#### FOODIE-based Lorenz system integration
 Let us now assume to integrate the above Lorenz' system by means of the [[Adams-Bashforth-Schemes]] class of solvers. The steps to this aim are very few:
 
 ##### Initialize the Lorenz system with a proper initial condition;
@@ -174,7 +174,7 @@ type(lorenz)         :: attractor                       !< Lorenz field.
 call attractor%init(initial_state=initial_state, sigma=sigma, rho=rho, beta=beta, steps=3)
 ```
 
-##### Initialize the selected FOODiE solver (if necessary)
+##### Initialize the selected FOODIE solver (if necessary)
 The Adams-Bashforth solvers class must be initialized selecting the time steps used:
 ```fortran
 ...
@@ -192,4 +192,4 @@ do while(.not.finished)
 enddo
 ```
 
-For a complete example see the [Lorenz' test](https://github.com/Fortran-FOSS-Programmers/FOODiE/tree/master/src/tests/lorenz).
+For a complete example see the [Lorenz' test](https://github.com/Fortran-FOSS-Programmers/FOODIE/tree/master/src/tests/lorenz).

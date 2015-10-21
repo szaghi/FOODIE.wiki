@@ -37,9 +37,9 @@ The scheme is:
 
 ![Adams-Bashforth 3 steps](./images/Adams-Bashforth-3steps.png)
 
-### FOODiE API
+### FOODIE API
 
-FOODiE exposes the [adams_bashforth_integrator](https://github.com/Fortran-FOSS-Programmers/FOODiE/blob/master/src/lib/foodie_integrator_adams_bashforth.f90) derived type that can be applied only to a valid concrete extension of the abstract type [type_integrand](https://github.com/Fortran-FOSS-Programmers/FOODiE/blob/master/src/lib/type_integrand.f90).
+FOODIE exposes the [adams_bashforth_integrator](https://github.com/Fortran-FOSS-Programmers/FOODIE/blob/master/src/lib/foodie_integrator_adams_bashforth.f90) derived type that can be applied only to a valid concrete extension of the abstract type [type_integrand](https://github.com/Fortran-FOSS-Programmers/FOODIE/blob/master/src/lib/type_integrand.f90).
 
 The `adams_bashforth_integrator` type has 3 public methods:
 + `destroy` that destroys a previously initialized AB integrator;
@@ -63,6 +63,6 @@ enddo
 
 In the above pseudo code example each time the `call integrator%integrate(field=field...)` statement is executed the `field` is integrated one time step over (of value `dt=0.01`) using the previous 3 time steps that must be stored (and handled) by the `my_field` type.
 
-As for all FOODiE solvers, the key-point is the *concrete extension* of the abstract type `type_integrand`: once the user have properly defined his/her own extension the Adams-Bashforth class of solvers is ready to be used as above. For detailed examples of `type_integrand` concrete extensions see the [[wiki examples|Examples]]
+As for all FOODIE solvers, the key-point is the *concrete extension* of the abstract type `type_integrand`: once the user have properly defined his/her own extension the Adams-Bashforth class of solvers is ready to be used as above. For detailed examples of `type_integrand` concrete extensions see the [[wiki examples|Examples]]
 
-For practical usage examples see the [tests suite](https://github.com/Fortran-FOSS-Programmers/FOODiE/tree/master/src/tests) sources.
+For practical usage examples see the [tests suite](https://github.com/Fortran-FOSS-Programmers/FOODIE/tree/master/src/tests) sources.

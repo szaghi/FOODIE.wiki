@@ -1,4 +1,4 @@
-FOODiE is a Fortran library based on many Fortran modules.
+FOODIE is a Fortran library based on many Fortran modules.
 
 Before download and compile the library you must check the [[requirements|Requirements]].
 

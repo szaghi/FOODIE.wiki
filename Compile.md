@@ -1,4 +1,4 @@
-FOODiE has been developed on GNU/Linux architecture. Other OS are not supported (and in general there is no best alternative to GNU/Linux :-).
+FOODIE has been developed on GNU/Linux architecture. Other OS are not supported (and in general there is no best alternative to GNU/Linux :-).
 
 #### Compiler Support
 [![Compiler](https://img.shields.io/badge/GNU%20Gfortran%20Compiler-build%20pass%20with%20v4.9.2+-brightgreen.svg)]()
@@ -13,11 +13,11 @@ FOODiE has been developed on GNU/Linux architecture. Other OS are not supported 
 
 [![Compiler](https://img.shields.io/badge/PGI%20Fortran%20Compiler-not%20tested-yellow.svg)]()
 
-FOODiE is based on many Fortran modules, the library sources are placed inside `src/lib`. The most easy way to compile FOODiE is to use [FoBiS.py](https://github.com/szaghi/FoBiS) within the provided fobos file. However, a legacy *Makefile* is also provided.
+FOODIE is based on many Fortran modules, the library sources are placed inside `src/lib`. The most easy way to compile FOODIE is to use [FoBiS.py](https://github.com/szaghi/FoBiS) within the provided fobos file. However, a legacy *Makefile* is also provided.
 
 ### Compiling by means of FoBiS.py
 
-FoBiS.py is a KISS tool for automatic building of modern Fortran projects. Providing very few options, FoBiS.py is able to build almost automatically complex Fortran projects with cumbersome inter-modules dependency. This removes the necessity to write complex makefile. Moreover, providing a very simple options file (in the FoBiS.py nomenclature indicated as `fobos` file) FoBiS.py can substitute the (ab)use of makefile for other project stuffs (build documentations, make project archive, etc...). FOODiE is shipped with a fobos file that can build the library in both _static_ and _shared_ forms and also build the `Test_Driver` program. The provided fobos file has several building modes.
+FoBiS.py is a KISS tool for automatic building of modern Fortran projects. Providing very few options, FoBiS.py is able to build almost automatically complex Fortran projects with cumbersome inter-modules dependency. This removes the necessity to write complex makefile. Moreover, providing a very simple options file (in the FoBiS.py nomenclature indicated as `fobos` file) FoBiS.py can substitute the (ab)use of makefile for other project stuffs (build documentations, make project archive, etc...). FOODIE is shipped with a fobos file that can build the library in both _static_ and _shared_ forms and also build the `Test_Driver` program. The provided fobos file has several building modes.
 
 #### Listing fobos building modes
 Typing:
@@ -101,7 +101,7 @@ The fobos file defines the following rules:
   - "deldoc" Rule for deleting documentation
        Command => rm -rf doc/html/*
   - "maketar" Rule for making tar archive of the project
-       Command => tar -czf FOODiE.tar.gz *
+       Command => tar -czf FOODIE.tar.gz *
 ```
 The rules should be self-explicative.
 

@@ -3,16 +3,16 @@
 [![License](https://img.shields.io/badge/license-BSD3-red.svg)]()
 [![License](https://img.shields.io/badge/license-MIT-red.svg)]()
 
-FOODiE is an open source project, it is distributed under a multi-licensing system:
+FOODIE is an open source project, it is distributed under a multi-licensing system:
 
 + for FOSS projects:
-  - [GPL v3](http://www.gnu.org/licenses/gpl-3.0.html), read [[FOODiE-GPLv3|LICENSE.gpl3]];
+  - [GPL v3](http://www.gnu.org/licenses/gpl-3.0.html), read [[FOODIE-GPLv3|LICENSE.gpl3]];
 + for closed source/commercial projects:
-  - [BSD 2-Clause](http://opensource.org/licenses/BSD-2-Clause), read [[FOODiE-BSD-2-Clause|LICENSE.bsd-2]];
-  - [BSD 3-Clause](http://opensource.org/licenses/BSD-3-Clause), read [[FOODiE-BSD-3-Clause|LICENSE.bsd-3]];
-  - [MIT](http://opensource.org/licenses/MIT), read [[FOODiE-MIT|LICENSE.mit]].
+  - [BSD 2-Clause](http://opensource.org/licenses/BSD-2-Clause), read [[FOODIE-BSD-2-Clause|LICENSE.bsd-2]];
+  - [BSD 3-Clause](http://opensource.org/licenses/BSD-3-Clause), read [[FOODIE-BSD-3-Clause|LICENSE.bsd-3]];
+  - [MIT](http://opensource.org/licenses/MIT), read [[FOODIE-MIT|LICENSE.mit]].
 
-Anyone is interest to use, to develop or to contribute to FOODiE is welcome, feel free to select the license that best matches your soul!
+Anyone is interest to use, to develop or to contribute to FOODIE is welcome, feel free to select the license that best matches your soul!
 
 The authors know that the above licensing system could be redundant. However, it has been chosen to allow the most permissive library's usage possible, we just want to say
 

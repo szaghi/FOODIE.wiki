@@ -24,25 +24,25 @@ Adopt the *Abstract Calculus Pattern* (ACP)!
 
 ##### Abstract Calculus Pattern
 
-ACP is based on the concept of Abstract Data Type (ADT, obvious!). FOODiE is based just on this concept. Essentially, all the library's schemes for solving ODE systems are expressed in very high-level language for an abstract type (the *type_integrand*). This ensures that:
+ACP is based on the concept of Abstract Data Type (ADT, obvious!). FOODIE is based just on this concept. Essentially, all the library's schemes for solving ODE systems are expressed in very high-level language for an abstract type (the *type_integrand*). This ensures that:
 
 + for ODE schemes developers:
     + work with only one, standard, derived type without the necessity to care about what the type is actually modelling (it could be the velocity field of a turbulent flow, the magnetic field of a circuit, etc...);
     + express the ODE solver formula with very high-level language; this ensures:
         + clearness!
         + fast-developing!
-+ for FOODiE clients:
++ for FOODIE clients:
     + a simple, standard API for many ODE solvers:
        + fast-developing of new schemes;
        + roboustness: the same ODE solver is applied to differnt problems... cross-validation;
 
-##### The FOODiE Abstract Integrand Type
+##### The FOODIE Abstract Integrand Type
 
-The definition of the FOODiE abstract integrand type is:
+The definition of the FOODIE abstract integrand type is:
 
 ```fortran
 type, abstract :: integrand
-  !< Abstract type for building FOODiE ODE integrators.
+  !< Abstract type for building FOODIE ODE integrators.
   contains
     ! public deferred procedures that concrete integrand-field must implement
     procedure(time_derivative),       pass(self), deferred, public :: t                     !< Time derivative, residuals.
@@ -70,8 +70,8 @@ It does not implement any actual *integrand field*, it being and abstract type. 
 + for ODE schemes developers:
     + rely only on the time-derivative function and on the operators overloaded definitions;
     + be completely agnostic on which is the actual implementation of the time-derivative residual function!
-+ for FOODiE clients:
++ for FOODIE clients:
     + define your concrete integrand field as an extension of this abstract *type_integrand*, thus you must implement all the deferred type bound procedures;
     + be completely agnostic on the actual implementation of the ODE solver you are using!
 
-For both ODE solvers developers and FOODiE clients see the [[Examples & Tests|Examples]].
+For both ODE solvers developers and FOODIE clients see the [[Examples & Tests|Examples]].

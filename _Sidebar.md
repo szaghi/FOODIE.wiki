@@ -15,7 +15,7 @@
 
 **[[Usage]]**
 
-* [[FOODiE-Solvers]]
+* [[FOODIE-Solvers]]
   + explicit:
       + [[Adams-Bashforth-Schemes]]
       + [[Explicit-Euler-Scheme]]
@@ -30,7 +30,7 @@
   + [[PDEs|PDEs-examples]]:
     + [[Burgers-equation]]
     + [[1D-Euler-equations]]
-* [API documentations](http://fortran-foss-programmers.github.io/FOODiE/index.html)
+* [API documentations](http://fortran-foss-programmers.github.io/FOODIE/index.html)
 
 * [[Coverage-Analysis]]
 

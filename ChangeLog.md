@@ -1,53 +1,80 @@
 # Change Log
 
-## [Unreleased](https://github.com/Fortran-FOSS-Programmers/FOODiE/tree/HEAD)
+## [Unreleased](https://github.com/Fortran-FOSS-Programmers/FOODIE/tree/HEAD)
 
-[Full Changelog](https://github.com/Fortran-FOSS-Programmers/FOODiE/compare/v0.0.6...HEAD)
-
-**Implemented enhancements:**
-
-- Implementation of Leapfrog class of solvers [\#14](https://github.com/Fortran-FOSS-Programmers/FOODiE/issues/14)
-
-## [v0.0.6](https://github.com/Fortran-FOSS-Programmers/FOODiE/tree/v0.0.6) (2015-09-17)
-[Full Changelog](https://github.com/Fortran-FOSS-Programmers/FOODiE/compare/v0.0.5...v0.0.6)
-
-**Implemented enhancements:**
-
-- Implementation of low-storage Runge-Kutta class of solvers [\#13](https://github.com/Fortran-FOSS-Programmers/FOODiE/issues/13)
-
-## [v0.0.5](https://github.com/Fortran-FOSS-Programmers/FOODiE/tree/v0.0.5) (2015-09-16)
-[Full Changelog](https://github.com/Fortran-FOSS-Programmers/FOODiE/compare/v0.0.4...v0.0.5)
+[Full Changelog](https://github.com/Fortran-FOSS-Programmers/FOODIE/compare/v0.1.1...HEAD)
 
 **Closed issues:**
 
-- Implementation of 1D Euler's PDEs system test  [\#15](https://github.com/Fortran-FOSS-Programmers/FOODiE/issues/15)
+- Object Oriented Design: which pattern\(s\)? [\#2](https://github.com/Fortran-FOSS-Programmers/FOODIE/issues/2)
 
-## [v0.0.4](https://github.com/Fortran-FOSS-Programmers/FOODiE/tree/v0.0.4) (2015-09-15)
-[Full Changelog](https://github.com/Fortran-FOSS-Programmers/FOODiE/compare/v0.0.3...v0.0.4)
+## [v0.1.1](https://github.com/Fortran-FOSS-Programmers/FOODIE/tree/v0.1.1) (2015-10-21)
+[Full Changelog](https://github.com/Fortran-FOSS-Programmers/FOODIE/compare/v0.1.0...v0.1.1)
+
+**Closed issues:**
+
+- foodie\_integrator\_leapfrog.f90 does not compile with ifort 15.0.0 [\#22](https://github.com/Fortran-FOSS-Programmers/FOODIE/issues/22)
+
+## [v0.1.0](https://github.com/Fortran-FOSS-Programmers/FOODIE/tree/v0.1.0) (2015-10-09)
+[Full Changelog](https://github.com/Fortran-FOSS-Programmers/FOODIE/compare/v0.0.9...v0.1.0)
+
+## [v0.0.9](https://github.com/Fortran-FOSS-Programmers/FOODIE/tree/v0.0.9) (2015-10-07)
+[Full Changelog](https://github.com/Fortran-FOSS-Programmers/FOODIE/compare/v0.0.8...v0.0.9)
 
 **Fixed bugs:**
 
-- Error in Adams-Bashforth integrator implementation [\#18](https://github.com/Fortran-FOSS-Programmers/FOODiE/issues/18)
+- Pure procedures with intent\(inout\) dummy arguments [\#10](https://github.com/Fortran-FOSS-Programmers/FOODIE/issues/10)
 
-## [v0.0.3](https://github.com/Fortran-FOSS-Programmers/FOODiE/tree/v0.0.3) (2015-09-08)
-[Full Changelog](https://github.com/Fortran-FOSS-Programmers/FOODiE/compare/v0.0.2...v0.0.3)
+## [v0.0.8](https://github.com/Fortran-FOSS-Programmers/FOODIE/tree/v0.0.8) (2015-09-18)
+[Full Changelog](https://github.com/Fortran-FOSS-Programmers/FOODIE/compare/v0.0.7...v0.0.8)
+
+## [v0.0.7](https://github.com/Fortran-FOSS-Programmers/FOODIE/tree/v0.0.7) (2015-09-18)
+[Full Changelog](https://github.com/Fortran-FOSS-Programmers/FOODIE/compare/v0.0.6...v0.0.7)
 
 **Implemented enhancements:**
 
-- How to implement multiple time level storage in FOODiE integrands? [\#12](https://github.com/Fortran-FOSS-Programmers/FOODiE/issues/12)
+- Implementation of Leapfrog class of solvers [\#14](https://github.com/Fortran-FOSS-Programmers/FOODIE/issues/14)
+
+## [v0.0.6](https://github.com/Fortran-FOSS-Programmers/FOODIE/tree/v0.0.6) (2015-09-17)
+[Full Changelog](https://github.com/Fortran-FOSS-Programmers/FOODIE/compare/v0.0.5...v0.0.6)
+
+**Implemented enhancements:**
+
+- Implementation of low-storage Runge-Kutta class of solvers [\#13](https://github.com/Fortran-FOSS-Programmers/FOODIE/issues/13)
+
+## [v0.0.5](https://github.com/Fortran-FOSS-Programmers/FOODIE/tree/v0.0.5) (2015-09-16)
+[Full Changelog](https://github.com/Fortran-FOSS-Programmers/FOODIE/compare/v0.0.4...v0.0.5)
+
+**Closed issues:**
+
+- Implementation of 1D Euler's PDEs system test  [\#15](https://github.com/Fortran-FOSS-Programmers/FOODIE/issues/15)
+
+## [v0.0.4](https://github.com/Fortran-FOSS-Programmers/FOODIE/tree/v0.0.4) (2015-09-15)
+[Full Changelog](https://github.com/Fortran-FOSS-Programmers/FOODIE/compare/v0.0.3...v0.0.4)
 
 **Fixed bugs:**
 
-- `delta%state` initialization missing in dUdt function implementations [\#19](https://github.com/Fortran-FOSS-Programmers/FOODiE/issues/19)
+- Error in Adams-Bashforth integrator implementation [\#18](https://github.com/Fortran-FOSS-Programmers/FOODIE/issues/18)
 
-## [v0.0.2](https://github.com/Fortran-FOSS-Programmers/FOODiE/tree/v0.0.2) (2015-08-31)
-[Full Changelog](https://github.com/Fortran-FOSS-Programmers/FOODiE/compare/v0.0.1...v0.0.2)
+## [v0.0.3](https://github.com/Fortran-FOSS-Programmers/FOODIE/tree/v0.0.3) (2015-09-08)
+[Full Changelog](https://github.com/Fortran-FOSS-Programmers/FOODIE/compare/v0.0.2...v0.0.3)
 
-**Merged pull requests:**
+**Implemented enhancements:**
 
-- Adding convenience Makefiles and the oscillation equation to test set [\#11](https://github.com/Fortran-FOSS-Programmers/FOODiE/pull/11) ([milancurcic](https://github.com/milancurcic))
+- How to implement multiple time level storage in FOODiE integrands? [\#12](https://github.com/Fortran-FOSS-Programmers/FOODIE/issues/12)
 
-## [v0.0.1](https://github.com/Fortran-FOSS-Programmers/FOODiE/tree/v0.0.1) (2015-08-11)
+**Fixed bugs:**
+
+- `delta%state` initialization missing in dUdt function implementations [\#19](https://github.com/Fortran-FOSS-Programmers/FOODIE/issues/19)
+
+## [v0.0.2](https://github.com/Fortran-FOSS-Programmers/FOODIE/tree/v0.0.2) (2015-08-31)
+[Full Changelog](https://github.com/Fortran-FOSS-Programmers/FOODIE/compare/v0.0.1...v0.0.2)
+
+**Implemented enhancements:**
+
+- Adding convenience Makefiles and the oscillation equation to test set [\#11](https://github.com/Fortran-FOSS-Programmers/FOODIE/pull/11) ([milancurcic](https://github.com/milancurcic))
+
+## [v0.0.1](https://github.com/Fortran-FOSS-Programmers/FOODIE/tree/v0.0.1) (2015-08-11)
 
 
 \* *This Change Log was automatically generated by [github_changelog_generator](https://github.com/skywinder/Github-Changelog-Generator)*

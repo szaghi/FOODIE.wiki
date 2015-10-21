@@ -1,4 +1,4 @@
-The tree structure of the FOODiE project is the following:
+The tree structure of the FOODIE project is the following:
 ```bash
 .
 ├── CONTRIBUTING.md
@@ -42,10 +42,10 @@ A minimal manual installation requires the sources placed inside `src/lib` (note
 However, to download all the available releases and utilities (fobos, license, readme, etc...), it can be convenient to _clone_ whole the project:
 
 ```shell
-git clone --recursive https://github.com/Fortran-FOSS-Programmers/FOODiE
+git clone --recursive https://github.com/Fortran-FOSS-Programmers/FOODIE
 ```
 
 Alternatively, you can directly download a release from GitHub server, see the [[ChangeLog]].
 
 ### Requirements
-Before the download and compile FOODiE you must check the [[requirements|Requirements]].
+Before the download and compile FOODIE you must check the [[requirements|Requirements]].

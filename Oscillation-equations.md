@@ -12,28 +12,28 @@ In the space *v1-v2* the path of the oscillation must be a circle, but for the f
 
 [1] *Numerical Methods for Fluid Dynamics With Applications to Geophysics*, Dale R. Durran, Springer, 2010.
 
-### FOODiE-aware solution
+### FOODIE-aware solution
 
-+ [FOODiE-compatible Oscillation system definition](#foodie-compatible-oscillation-system-definition)
++ [FOODIE-compatible Oscillation system definition](#foodie-compatible-oscillation-system-definition)
   + [The Oscillation state vector](#the-oscillation-state-vector)
   + [The Oscillation time derivative](#the-oscillation-time-derivative)
   + [The Oscillation previous-time-steps update](#the-oscillation-previous-time-steps-update)
   + [The Oscillation operators overloading](#the-oscillation-operators-overloading)
-+ [FOODiE-based Oscillation system integration](#foodie-based-oscillation-system-integration)
++ [FOODIE-based Oscillation system integration](#foodie-based-oscillation-system-integration)
 	+ [Initialize the Oscillation system with a proper initial condition](#initialize-the-oscillation-system-with-a-proper-initial-condition)
-	+ [Initialize the selected FOODiE solver (if necessary)](#initialize-the-selected-foodie-solver-(if-necessary))
+	+ [Initialize the selected FOODIE solver (if necessary)](#initialize-the-selected-foodie-solver-(if-necessary))
 	+ [Integrate the Oscillation field over time](#integrate-the-oscillation-field-over-time)
 
-#### FOODiE-compatible Oscillation system definition
-Before apply a FOODiE solver for solving the above system the system itself must be defined accordingly to FOODiE's `type_integrand` abstract type (upon which each FOODiE's solver is based).
+#### FOODIE-compatible Oscillation system definition
+Before apply a FOODIE solver for solving the above system the system itself must be defined accordingly to FOODIE's `type_integrand` abstract type (upon which each FOODIE's solver is based).
 
-The proposed FOODiE-compatible Oscillation' system definition is:
+The proposed FOODIE-compatible Oscillation' system definition is:
 
 ```fortran
 type, extends(integrand) :: oscillation
   !< Oscillation equations field.
   !<
-  !< It is a FOODiE integrand class.
+  !< It is a FOODIE integrand class.
   private
   integer(I_P)                           :: dims=0     !< Space dimensions.
   integer(I_P)                           :: steps=0    !< Number of time steps stored.
@@ -153,9 +153,9 @@ In the case you plan to not used multi-step solvers this method is not used, nev
 ```
 
 ##### The Oscillation operators overloading
-ODE solvers typically involve operation between your integrand field (the Oscillation' system here) and numbers (in general reals) and other integrand field instances. This means that you must implement an almost complete set of operators methods for performing summation, multiplication, division, etc... Here we not provide more details on these methods, the interested readers can see the [tests suite](https://github.com/Fortran-FOSS-Programmers/FOODiE/tree/master/src/tests) sources.
+ODE solvers typically involve operation between your integrand field (the Oscillation' system here) and numbers (in general reals) and other integrand field instances. This means that you must implement an almost complete set of operators methods for performing summation, multiplication, division, etc... Here we not provide more details on these methods, the interested readers can see the [tests suite](https://github.com/Fortran-FOSS-Programmers/FOODIE/tree/master/src/tests) sources.
 
-#### FOODiE-based Oscillation system integration
+#### FOODIE-based Oscillation system integration
 Let us now assume to integrate the above Oscillation' system by means of the [[Adams-Bashforth-Schemes]] class of solvers. The steps to this aim are very few:
 
 ##### Initialize the Oscillation system with a proper initial condition;
@@ -168,7 +168,7 @@ type(oscillation)    :: attractor                   !< Oscillation field.
 call attractor%init(initial_state=initial_state, f=f, steps=3)
 ```
 
-##### Initialize the selected FOODiE solver (if necessary)
+##### Initialize the selected FOODIE solver (if necessary)
 The Adams-Bashforth solvers class must be initialized selecting the time steps used:
 ```fortran
 ...
@@ -186,4 +186,4 @@ do while(.not.finished)
 enddo
 ```
 
-For a complete example see the [Oscillation' test](https://github.com/Fortran-FOSS-Programmers/FOODiE/tree/master/src/tests/oscillation).
+For a complete example see the [Oscillation' test](https://github.com/Fortran-FOSS-Programmers/FOODIE/tree/master/src/tests/oscillation).
