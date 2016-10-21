@@ -27,16 +27,24 @@ FoBiS.py build -lmodes
 the following message should be printed:
 ```bash
 The fobos file defines the following modes:
-  - "shared-gnu"
-  - "shared-intel"
-  - "static-gnu"
-  - "static-intel"
-  - "tests-gnu"
-  - "tests-intel"
-  - "tests-gnu-debug"
-  - "tests-intel-debug"
+  - "foodie-static-opencoarrays-gnu" Build FOODIE library in static release mode with OpenCoarrays-GNU gfortran
+  - "foodie-static-opencoarrays-gnu-debug" Build FOODIE library in static release mode with OpenCoarrays-GNU gfortran
+  - "foodie-static-gnu" Build FOODIE library in static release mode with GNU gfortran
+  - "foodie-static-gnu-debug" Build FOODIE library in static debug mode with GNU gfortran
+  - "foodie-shared-gnu" Build FOODIE library in shared release mode with GNU gfortran
+  - "foodie-shared-gnu-debug" Build FOODIE library in shared debug mode with GNU gfortran
+  - "foodie-static-intel" Build FOODIE library in static release mode with Intel Fortran
+  - "foodie-static-intel-debug" Build FOODIE library in static debug mode with Intel Fortran
+  - "foodie-shared-intel" Build FOODIE library in shared release mode with Intel Fortran
+  - "foodie-shared-intel-debug" Build FOODIE library in shared debug mode with Intel Fortran
+  - "foodie-static-gnu-coverage" Build FOODIE library in static release coverage mode with GNU gfortran
+  - "foodie-static-gnu-pure" Build FOODIE library in static release mode with GNU gfortran
+  - "foodie-static-gnu-debug-pure" Build FOODIE library in static debug mode with GNU gfortran
+  - "foodie-static-gnu-coverage-pure" Build FOODIE library in static release coverage mode with GNU gfortran
+  - "foodie-static-intel-pure" Build FOODIE library in static release mode with Intel Fortran
+  - "foodie-static-intel-debug-pure" Build FOODIE library in static debug mode with Intel Fortran
 ```
-The modes should be self-explicative: `shared`, `static` and `tests` are the modes for building (in realese, optimized form) the shared and static versions of the library and the test programs, respectively. The other 3 modes are the same, but in debug form instead of release one. `-gnu` use the `GNU gfortran` compiler while `-intel` the Intel one.
+The modes should be self-explanatory: `shared`, `static` and `tests` are the modes for building (in realese, optimized form) the shared and static versions of the library and the test programs, respectively. The other 3 modes are the same, but in debug form instead of release one. `-gnu` use the `GNU gfortran` compiler while `-intel` the Intel one.
 
 #### Building the library
 The `shared` or `static` directories are created accordingly to the form of the library built. The compiled objects and mod files are placed inside this directory, as well as the linked library.
